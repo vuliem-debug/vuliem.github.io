@@ -1,0 +1,563 @@
+<!DOCTYPE html>
+<html lang="vi">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0"/>
+  <title>Lê Vũ — Nhà biên kịch</title>
+  <link href="https://fonts.googleapis.com/css2?family=Playfair+Display:ital,wght@0,400;0,700;1,400&family=Inter:wght@300;400;500&display=swap" rel="stylesheet"/>
+  <style>
+    *, *::before, *::after { box-sizing: border-box; margin: 0; padding: 0; }
+
+    :root {
+      --bg:       #0D0D0D;
+      --bg2:      #141414;
+      --ink:      #F0EDE6;
+      --ink-dim:  #9A9590;
+      --gold:     #C9A84C;
+      --red:      #8B2635;
+      --rule:     rgba(240,237,230,0.12);
+    }
+
+    html { scroll-behavior: smooth; }
+
+    body {
+      background: var(--bg);
+      color: var(--ink);
+      font-family: 'Inter', sans-serif;
+      font-weight: 300;
+      line-height: 1.7;
+      overflow-x: hidden;
+    }
+
+    /* ── NAV ── */
+    nav {
+      position: fixed; top: 0; left: 0; right: 0; z-index: 100;
+      display: flex; justify-content: space-between; align-items: center;
+      padding: 1.2rem 3rem;
+      background: rgba(13,13,13,0.85);
+      backdrop-filter: blur(10px);
+      border-bottom: 1px solid var(--rule);
+    }
+    .nav-logo {
+      font-family: 'Playfair Display', serif;
+      font-size: 1.1rem;
+      letter-spacing: 0.08em;
+      color: var(--gold);
+      text-decoration: none;
+    }
+    .nav-links { display: flex; gap: 2.2rem; list-style: none; }
+    .nav-links a {
+      color: var(--ink-dim);
+      text-decoration: none;
+      font-size: 0.8rem;
+      letter-spacing: 0.12em;
+      text-transform: uppercase;
+      transition: color 0.3s;
+    }
+    .nav-links a:hover { color: var(--gold); }
+
+    /* ── HERO ── */
+    #hero {
+      min-height: 100vh;
+      display: flex; flex-direction: column; justify-content: center;
+      padding: 8rem 3rem 4rem;
+      position: relative;
+      overflow: hidden;
+    }
+    .hero-eyebrow {
+      font-size: 0.75rem;
+      letter-spacing: 0.2em;
+      text-transform: uppercase;
+      color: var(--gold);
+      margin-bottom: 1.5rem;
+    }
+    .hero-title {
+      font-family: 'Playfair Display', serif;
+      font-size: clamp(3rem, 8vw, 7rem);
+      line-height: 1.05;
+      font-weight: 700;
+      max-width: 14ch;
+      margin-bottom: 1rem;
+    }
+    .hero-title em {
+      font-style: italic;
+      color: var(--gold);
+    }
+    .typewriter-line {
+      font-size: clamp(1rem, 2vw, 1.25rem);
+      color: var(--ink-dim);
+      margin-bottom: 3rem;
+      min-height: 2em;
+    }
+    #typewriter-text { color: var(--ink); }
+    .cursor {
+      display: inline-block;
+      width: 2px; height: 1.1em;
+      background: var(--gold);
+      vertical-align: middle;
+      margin-left: 2px;
+      animation: blink 0.9s step-end infinite;
+    }
+    @keyframes blink { 50% { opacity: 0; } }
+
+    .hero-cta {
+      display: inline-flex; gap: 1.2rem; flex-wrap: wrap;
+    }
+    .btn {
+      padding: 0.75rem 2rem;
+      font-size: 0.8rem;
+      letter-spacing: 0.1em;
+      text-transform: uppercase;
+      text-decoration: none;
+      transition: all 0.3s;
+      cursor: pointer;
+      border: none;
+      font-family: 'Inter', sans-serif;
+    }
+    .btn-primary {
+      background: var(--gold);
+      color: var(--bg);
+      font-weight: 500;
+    }
+    .btn-primary:hover { background: #d4b55e; }
+    .btn-ghost {
+      background: transparent;
+      color: var(--ink);
+      border: 1px solid var(--rule);
+    }
+    .btn-ghost:hover { border-color: var(--gold); color: var(--gold); }
+
+    /* Decorative script lines */
+    .hero-deco {
+      position: absolute;
+      right: 4rem; top: 50%;
+      transform: translateY(-50%);
+      opacity: 0.04;
+      font-family: 'Playfair Display', serif;
+      font-size: 14rem;
+      font-weight: 700;
+      line-height: 1;
+      user-select: none;
+      pointer-events: none;
+    }
+
+    /* ── SECTION BASE ── */
+    section {
+      padding: 7rem 3rem;
+      border-top: 1px solid var(--rule);
+    }
+    .section-label {
+      font-size: 0.72rem;
+      letter-spacing: 0.22em;
+      text-transform: uppercase;
+      color: var(--red);
+      margin-bottom: 0.8rem;
+    }
+    .section-title {
+      font-family: 'Playfair Display', serif;
+      font-size: clamp(1.8rem, 4vw, 3rem);
+      font-weight: 700;
+      margin-bottom: 3rem;
+      line-height: 1.15;
+    }
+    .section-title em { font-style: italic; color: var(--gold); }
+
+    /* ── ABOUT ── */
+    #about .about-grid {
+      display: grid;
+      grid-template-columns: 1fr 1fr;
+      gap: 5rem;
+      align-items: start;
+    }
+    .about-text p { color: var(--ink-dim); margin-bottom: 1.2rem; font-size: 1.05rem; }
+    .about-text p strong { color: var(--ink); font-weight: 400; }
+    .about-stats {
+      display: grid; grid-template-columns: 1fr 1fr; gap: 2rem;
+    }
+    .stat-box {
+      border: 1px solid var(--rule);
+      padding: 1.5rem;
+      transition: border-color 0.3s;
+    }
+    .stat-box:hover { border-color: var(--gold); }
+    .stat-num {
+      font-family: 'Playfair Display', serif;
+      font-size: 2.5rem;
+      color: var(--gold);
+      line-height: 1;
+      margin-bottom: 0.4rem;
+    }
+    .stat-desc { font-size: 0.8rem; color: var(--ink-dim); letter-spacing: 0.05em; }
+
+    /* ── PORTFOLIO ── */
+    #portfolio .portfolio-grid {
+      display: grid;
+      grid-template-columns: repeat(auto-fill, minmax(300px, 1fr));
+      gap: 1.5rem;
+    }
+    .portfolio-card {
+      background: var(--bg2);
+      border: 1px solid var(--rule);
+      padding: 2rem;
+      transition: border-color 0.3s, transform 0.3s;
+      cursor: pointer;
+      position: relative;
+      overflow: hidden;
+    }
+    .portfolio-card::before {
+      content: '';
+      position: absolute;
+      top: 0; left: 0;
+      width: 3px; height: 0;
+      background: var(--gold);
+      transition: height 0.4s;
+    }
+    .portfolio-card:hover { border-color: rgba(201,168,76,0.3); transform: translateY(-4px); }
+    .portfolio-card:hover::before { height: 100%; }
+    .card-tag {
+      font-size: 0.68rem;
+      letter-spacing: 0.18em;
+      text-transform: uppercase;
+      color: var(--red);
+      margin-bottom: 0.8rem;
+    }
+    .card-title {
+      font-family: 'Playfair Display', serif;
+      font-size: 1.3rem;
+      margin-bottom: 0.8rem;
+      line-height: 1.3;
+    }
+    .card-desc { font-size: 0.9rem; color: var(--ink-dim); line-height: 1.6; }
+    .card-year {
+      margin-top: 1.5rem;
+      font-size: 0.75rem;
+      color: var(--ink-dim);
+      letter-spacing: 0.1em;
+    }
+
+    /* ── BLOG ── */
+    #blog .blog-list { display: flex; flex-direction: column; gap: 0; }
+    .blog-item {
+      display: grid;
+      grid-template-columns: auto 1fr auto;
+      align-items: start;
+      gap: 2rem;
+      padding: 2rem 0;
+      border-bottom: 1px solid var(--rule);
+      transition: background 0.2s;
+    }
+    .blog-item:first-child { border-top: 1px solid var(--rule); }
+    .blog-num {
+      font-family: 'Playfair Display', serif;
+      font-size: 0.9rem;
+      color: var(--gold);
+      opacity: 0.6;
+      padding-top: 0.15rem;
+    }
+    .blog-title {
+      font-family: 'Playfair Display', serif;
+      font-size: 1.15rem;
+      margin-bottom: 0.4rem;
+      transition: color 0.3s;
+    }
+    .blog-item:hover .blog-title { color: var(--gold); }
+    .blog-meta { font-size: 0.8rem; color: var(--ink-dim); }
+    .blog-arrow {
+      color: var(--ink-dim);
+      font-size: 1.2rem;
+      transition: color 0.3s, transform 0.3s;
+      padding-top: 0.1rem;
+    }
+    .blog-item:hover .blog-arrow { color: var(--gold); transform: translateX(4px); }
+
+    /* ── CONTACT ── */
+    #contact .contact-grid {
+      display: grid;
+      grid-template-columns: 1fr 1fr;
+      gap: 5rem;
+    }
+    .contact-intro { font-size: 1.05rem; color: var(--ink-dim); line-height: 1.8; }
+    .contact-intro a { color: var(--gold); text-decoration: none; }
+    .contact-form { display: flex; flex-direction: column; gap: 1.2rem; }
+    .form-group { display: flex; flex-direction: column; gap: 0.5rem; }
+    .form-group label { font-size: 0.75rem; letter-spacing: 0.12em; text-transform: uppercase; color: var(--ink-dim); }
+    .form-group input,
+    .form-group textarea {
+      background: var(--bg2);
+      border: 1px solid var(--rule);
+      color: var(--ink);
+      padding: 0.9rem 1rem;
+      font-family: 'Inter', sans-serif;
+      font-size: 0.95rem;
+      font-weight: 300;
+      outline: none;
+      transition: border-color 0.3s;
+      resize: none;
+    }
+    .form-group input:focus,
+    .form-group textarea:focus { border-color: var(--gold); }
+    .form-group textarea { min-height: 120px; }
+
+    /* ── FOOTER ── */
+    footer {
+      padding: 2.5rem 3rem;
+      border-top: 1px solid var(--rule);
+      display: flex;
+      justify-content: space-between;
+      align-items: center;
+      flex-wrap: wrap;
+      gap: 1rem;
+    }
+    .footer-copy { font-size: 0.8rem; color: var(--ink-dim); }
+    .footer-links { display: flex; gap: 1.5rem; }
+    .footer-links a {
+      font-size: 0.8rem;
+      color: var(--ink-dim);
+      text-decoration: none;
+      transition: color 0.3s;
+    }
+    .footer-links a:hover { color: var(--gold); }
+
+    /* ── SCROLL REVEAL ── */
+    .reveal { opacity: 0; transform: translateY(28px); transition: opacity 0.7s ease, transform 0.7s ease; }
+    .reveal.visible { opacity: 1; transform: none; }
+
+    /* ── RESPONSIVE ── */
+    @media (max-width: 768px) {
+      nav { padding: 1rem 1.5rem; }
+      section { padding: 5rem 1.5rem; }
+      #hero { padding: 7rem 1.5rem 3rem; }
+      #about .about-grid { grid-template-columns: 1fr; gap: 3rem; }
+      #contact .contact-grid { grid-template-columns: 1fr; gap: 3rem; }
+      .hero-deco { display: none; }
+      footer { padding: 2rem 1.5rem; }
+      .nav-links { display: none; }
+    }
+  </style>
+</head>
+<body>
+
+<!-- NAV -->
+<nav>
+  <a class="nav-logo" href="#hero">LV.</a>
+  <ul class="nav-links">
+    <li><a href="#about">Về tôi</a></li>
+    <li><a href="#portfolio">Tác phẩm</a></li>
+    <li><a href="#blog">Bài viết</a></li>
+    <li><a href="#contact">Liên hệ</a></li>
+  </ul>
+</nav>
+
+<!-- HERO -->
+<section id="hero">
+  <div class="hero-deco">LV</div>
+  <p class="hero-eyebrow">Nhà biên kịch & Sản xuất nội dung</p>
+  <h1 class="hero-title">Kể câu chuyện<br/><em>chạm đến</em><br/>trái tim.</h1>
+  <p class="typewriter-line">
+    <span id="typewriter-text"></span><span class="cursor"></span>
+  </p>
+  <div class="hero-cta">
+    <a href="#portfolio" class="btn btn-primary">Xem tác phẩm</a>
+    <a href="#contact" class="btn btn-ghost">Hợp tác ngay</a>
+  </div>
+</section>
+
+<!-- ABOUT -->
+<section id="about">
+  <div class="reveal">
+    <p class="section-label">Về tôi</p>
+    <h2 class="section-title">Ngôn ngữ là<br/><em>nghề, là nghiệp.</em></h2>
+  </div>
+  <div class="about-grid reveal">
+    <div class="about-text">
+      <p>Tôi là <strong>Lê Vũ</strong> — biên kịch và nhà sản xuất nội dung với nhiều năm kinh nghiệm trong lĩnh vực truyền thông và văn hóa Việt Nam.</p>
+      <p>Công việc của tôi trải dài từ <strong>kịch bản phim tài liệu</strong>, chương trình nghệ thuật quy mô lớn, đến các dự án video phỏng vấn đường phố — nơi mỗi câu chuyện đều được chắt lọc từ đời sống thực.</p>
+      <p>Tôi tin rằng mỗi ngôn từ đều mang trọng lượng. Viết, với tôi, là hành trình tìm kiếm sự thật bên dưới mỗi khoảnh khắc đời thường.</p>
+    </div>
+    <div class="about-stats">
+      <div class="stat-box">
+        <div class="stat-num">50+</div>
+        <div class="stat-desc">Kịch bản đã hoàn thành</div>
+      </div>
+      <div class="stat-box">
+        <div class="stat-num">10+</div>
+        <div class="stat-desc">Năm kinh nghiệm</div>
+      </div>
+      <div class="stat-box">
+        <div class="stat-num">30</div>
+        <div class="stat-desc">Sự kiện văn hóa lớn</div>
+      </div>
+      <div class="stat-box">
+        <div class="stat-num">∞</div>
+        <div class="stat-desc">Câu chuyện cần kể</div>
+      </div>
+    </div>
+  </div>
+</section>
+
+<!-- PORTFOLIO -->
+<section id="portfolio">
+  <div class="reveal">
+    <p class="section-label">Tác phẩm</p>
+    <h2 class="section-title">Những gì<br/>tôi đã <em>tạo ra.</em></h2>
+  </div>
+  <div class="portfolio-grid reveal">
+    <div class="portfolio-card">
+      <p class="card-tag">Phim tài liệu</p>
+      <h3 class="card-title">Tỏa Sáng Một Đam Mê</h3>
+      <p class="card-desc">Kịch bản phim tài liệu 30 phút về hành trình theo đuổi đam mê và bản lĩnh vươn lên của con người Việt Nam.</p>
+      <p class="card-year">2025</p>
+    </div>
+    <div class="portfolio-card">
+      <p class="card-tag">Sự kiện nghệ thuật</p>
+      <h3 class="card-title">Ma Túy Đánh Cắp Ngày Mai</h3>
+      <p class="card-desc">Kịch bản hòa nhạc phòng chống ma túy quy mô lớn tại Hà Nội — kết hợp âm nhạc, hình ảnh và thông điệp cộng đồng.</p>
+      <p class="card-year">2025</p>
+    </div>
+    <div class="portfolio-card">
+      <p class="card-tag">Video phỏng vấn</p>
+      <h3 class="card-title">Ngày Mai — Vox Pop Series</h3>
+      <p class="card-desc">Chuỗi video phỏng vấn đường phố về chủ đề "Ngày mai", định dạng Reels/TikTok, khám phá góc nhìn đa chiều của giới trẻ.</p>
+      <p class="card-year">2025</p>
+    </div>
+    <div class="portfolio-card">
+      <p class="card-tag">Chương trình sân khấu</p>
+      <h3 class="card-title">Lễ Bế Mạc Làng Sen 2026</h3>
+      <p class="card-desc">Kịch bản lễ bế mạc Làng Sen Festival — chương trình nghệ thuật tổng hợp kết hợp dân ca và hiệu ứng sân khấu hiện đại.</p>
+      <p class="card-year">2026</p>
+    </div>
+    <div class="portfolio-card">
+      <p class="card-tag">Lễ hội — Đại hội</p>
+      <h3 class="card-title">Đại Hội XIV — Chương Trình Nghệ Thuật</h3>
+      <p class="card-desc">Kịch bản chương trình nghệ thuật cho đại hội cấp tỉnh, tích hợp hologram, 3D mapping và LED visual storytelling.</p>
+      <p class="card-year">2024</p>
+    </div>
+    <div class="portfolio-card">
+      <p class="card-tag">Văn học — Truyện ngắn</p>
+      <h3 class="card-title">Bóng Giếng</h3>
+      <p class="card-desc">Truyện ngắn dân gian tối — nơi cảnh vật và cảm xúc hòa quyện, ngôn từ tối giản nhưng giàu biểu tượng.</p>
+      <p class="card-year">2024</p>
+    </div>
+  </div>
+</section>
+
+<!-- BLOG -->
+<section id="blog">
+  <div class="reveal">
+    <p class="section-label">Bài viết</p>
+    <h2 class="section-title">Suy nghĩ về<br/><em>nghề viết.</em></h2>
+  </div>
+  <div class="blog-list reveal">
+    <div class="blog-item">
+      <span class="blog-num">01</span>
+      <div>
+        <h3 class="blog-title">Đối thoại trong phim truyền hình và điện ảnh — ranh giới nào cần vượt qua?</h3>
+        <p class="blog-meta">Biên kịch · 8 phút đọc</p>
+      </div>
+      <span class="blog-arrow">→</span>
+    </div>
+    <div class="blog-item">
+      <span class="blog-num">02</span>
+      <div>
+        <h3 class="blog-title">Quan họ Bắc Ninh và nghệ thuật kể chuyện bằng dân ca</h3>
+        <p class="blog-meta">Văn hóa dân gian · 6 phút đọc</p>
+      </div>
+      <span class="blog-arrow">→</span>
+    </div>
+    <div class="blog-item">
+      <span class="blog-num">03</span>
+      <div>
+        <h3 class="blog-title">Phỏng vấn đường phố: Khi máy quay là cây bút</h3>
+        <p class="blog-meta">Sản xuất nội dung · 5 phút đọc</p>
+      </div>
+      <span class="blog-arrow">→</span>
+    </div>
+    <div class="blog-item">
+      <span class="blog-num">04</span>
+      <div>
+        <h3 class="blog-title">Viết cho sân khấu lớn: Khi kịch bản phải "thở" cùng không gian</h3>
+        <p class="blog-meta">Biên kịch · 7 phút đọc</p>
+      </div>
+      <span class="blog-arrow">→</span>
+    </div>
+  </div>
+</section>
+
+<!-- CONTACT -->
+<section id="contact">
+  <div class="reveal">
+    <p class="section-label">Liên hệ</p>
+    <h2 class="section-title">Cùng nhau<br/><em>tạo ra</em> điều gì đó.</h2>
+  </div>
+  <div class="contact-grid reveal">
+    <div class="contact-intro">
+      <p>Tôi luôn mở để nghe về những dự án thú vị — từ phim tài liệu, sự kiện văn hóa, đến nội dung số.</p>
+      <br/>
+      <p>Email: <a href="mailto:levu@example.com">levu@example.com</a></p>
+      <br/>
+      <p style="color: var(--ink-dim); font-size: 0.9rem;">Thường phản hồi trong vòng 24 giờ.</p>
+    </div>
+    <div class="contact-form">
+      <div class="form-group">
+        <label>Họ tên</label>
+        <input type="text" placeholder="Nguyễn Văn A" />
+      </div>
+      <div class="form-group">
+        <label>Email</label>
+        <input type="email" placeholder="ban@example.com" />
+      </div>
+      <div class="form-group">
+        <label>Lời nhắn</label>
+        <textarea placeholder="Dự án của bạn là..."></textarea>
+      </div>
+      <button class="btn btn-primary" style="align-self: flex-start;">Gửi lời nhắn</button>
+    </div>
+  </div>
+</section>
+
+<!-- FOOTER -->
+<footer>
+  <p class="footer-copy">© 2026 Lê Vũ. Viết từ Hà Nội.</p>
+  <div class="footer-links">
+    <a href="#">Facebook</a>
+    <a href="#">YouTube</a>
+    <a href="#">TikTok</a>
+  </div>
+</footer>
+
+<script>
+  /* ── Typewriter effect ── */
+  const phrases = [
+    "Biên kịch phim tài liệu.",
+    "Sản xuất nội dung sáng tạo.",
+    "Kể chuyện bằng hình ảnh và ngôn từ.",
+    "Chắt lọc đời sống thành kịch bản."
+  ];
+  let phraseIdx = 0, charIdx = 0, deleting = false;
+  const el = document.getElementById('typewriter-text');
+
+  function typeLoop() {
+    const current = phrases[phraseIdx];
+    if (!deleting) {
+      el.textContent = current.slice(0, ++charIdx);
+      if (charIdx === current.length) { deleting = true; setTimeout(typeLoop, 1800); return; }
+    } else {
+      el.textContent = current.slice(0, --charIdx);
+      if (charIdx === 0) {
+        deleting = false;
+        phraseIdx = (phraseIdx + 1) % phrases.length;
+      }
+    }
+    setTimeout(typeLoop, deleting ? 40 : 80);
+  }
+  typeLoop();
+
+  /* ── Scroll reveal ── */
+  const revealEls = document.querySelectorAll('.reveal');
+  const observer = new IntersectionObserver(entries => {
+    entries.forEach(e => { if (e.isIntersecting) { e.target.classList.add('visible'); } });
+  }, { threshold: 0.12 });
+  revealEls.forEach(el => observer.observe(el));
+</script>
+</body>
+</html>
